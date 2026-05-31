@@ -469,6 +469,13 @@ export default function Home() {
   const reset = () => {
     resetSetup();
   };
+  if (!state) {
+    return (
+      <main className="page">
+        <div className="panel">読み込み中...</div>
+      </main>
+    );
+  }
 
   return (
     <main className="page">
@@ -484,7 +491,7 @@ export default function Home() {
         </div>
       </div>
 
-      {isHelpOpen && <HelpTable entries={buildHelpEntries(state.relics ?? [])} onClose={() => setIsHelpOpen(false)} />}
+      {isHelpOpen && <HelpTable entries={buildHelpEntries(state?.relics ?? [])} onClose={() => setIsHelpOpen(false)} />}
 
       <div className="grid">
         <section className="panel">

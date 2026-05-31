@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
-export const revalidate = 60 * 60 * 24 * 30;
+export const revalidate = 2592000;
 
 type AssetKind = "unit" | "sphere";
 

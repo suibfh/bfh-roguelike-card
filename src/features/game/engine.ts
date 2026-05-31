@@ -326,7 +326,8 @@ export function playCard(state: GameState, cardId: string): GameState {
       const before = getEnemyStatus(enemy, card.applyStatus.name);
       enemy = addEnemyStatus(enemy, card.applyStatus.name, statusValue);
       const after = getEnemyStatus(enemy, card.applyStatus.name);
-      const label = card.applyStatus.name === "poison" ? "毒" : card.applyStatus.name === "injury" ? "怪我" : card.applyStatus.name === "weakness" ? "弱体" : card.applyStatus.name === "sickness" ? "病気" : card.applyStatus.name === "paralysis" ? "麻痺" : card.applyStatus.name === "curse" ? "呪い" : card.applyStatus.name;
+      const statusName = card.applyStatus.name as string;
+      const label = statusName === "poison" ? "毒" : statusName === "injury" ? "怪我" : statusName === "weakness" ? "弱体" : statusName === "sickness" ? "病気" : statusName === "paralysis" ? "麻痺" : statusName === "curse" ? "呪い" : statusName;
       const sickNote = isEnemySick && card.applyStatus.name === "curse" ? "（病気中のため+1ターン）" : "";
       log.unshift(`${card.name}: ${label}${after}を付与${sickNote}${enemy.statusResistance ? `（エリート耐性で${statusValue}→${after}）` : ""}。`);
       if (before === 0 && after > 0 && enemy.isElite) log.unshift("エリート耐性: 状態異常の持続が1短くなった。");
